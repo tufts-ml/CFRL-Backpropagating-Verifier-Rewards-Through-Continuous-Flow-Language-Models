@@ -218,8 +218,3 @@ If you find this work useful, please cite:
   year={2026}
 }
 ```
-
-## License
-
-The code in `cfrl/`, `configs/` and `scripts/` is released under the MIT license (see `LICENSE`). `elf/` is a
-trimmed copy of the PyTorch port of ELF and keeps its MIT license (`elf/LICENSE`).
