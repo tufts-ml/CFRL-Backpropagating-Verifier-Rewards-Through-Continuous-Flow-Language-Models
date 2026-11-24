@@ -1,5 +1,14 @@
 # Per-task settings of the paper (sourced by the other scripts). TASK is one of countdown, sudoku, kk, game24.
-CONFIG=configs/$TASK.yml
+# SIZE selects the model: B = ELF-B (105M, default), L = ELF-L (652M; countdown, sudoku and game24 only).
+# It sets the config, the checkpoint folder checkpoints/$SIZE and the output folder (outputs for B, outputs/L for L).
+SIZE=${SIZE:-B}
+case $SIZE in
+  B) CONFIG=configs/$TASK.yml;       OUT_ROOT=outputs ;;
+  L) CONFIG=configs/elf_l/$TASK.yml; OUT_ROOT=outputs/L ;;
+  *) echo "unknown SIZE $SIZE (use B or L)"; exit 1 ;;
+esac
+CKPT_DIR=checkpoints/$SIZE
+if [ "$SIZE" = L ] && [ "$TASK" = kk ]; then echo "there is no ELF-L release for kk (task SFT already solves it)"; exit 1; fi
 case $TASK in
   countdown|game24|kk) STEPS=64; GAMMA=56; WINDOW=8:40 ;;          # deployment sampler gamma56@64, actor window 8..40
   sudoku)              STEPS=32; GAMMA=28; WINDOW=4:20 ;;          # deployment sampler gamma28@32, actor window 4..20

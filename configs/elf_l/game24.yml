@@ -1,0 +1,27 @@
+# ELF-L configuration of the game24 task (same training-time constants as the ELF-B release; only the model size differs).
+# Data paths are relative to the release root.
+data_path: data/game24/train
+eval_data_path: data/game24/valid
+max_length: 72
+max_input_length: 16
+pad_token: eos
+encoder_model_name: t5-small
+latent_mean: 0.0
+latent_std: 0.2
+model: ELF-L
+bottleneck_dim: 128
+num_time_tokens: 4
+num_self_cond_cfg_tokens: 4
+num_model_mode_tokens: 4
+denoiser_p_mean: -1.5
+denoiser_p_std: 0.8
+denoiser_noise_scale: 2.0
+t_eps: 0.05
+time_schedule: logit_normal
+decoder_prob: 0.2
+decoder_noise_scale: 5.0
+decoder_p_mean: 0.8
+decoder_p_std: 0.8
+label_drop_prob: 0.1
+self_cond_prob: 0.5
+seed: 42
