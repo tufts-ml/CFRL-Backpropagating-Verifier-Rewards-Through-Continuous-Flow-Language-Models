@@ -137,12 +137,10 @@ Evaluate a checkpoint under the deployment sampler (gamma56@64, gamma28@32 for S
 on the held-out prompts of its task:
 ```bash
 scripts/evaluate.sh countdown checkpoints/B/svg2d/countdown.pt
-SIZE=L scripts/evaluate.sh countdown checkpoints/L/svg2d/countdown.pt     # an ELF-L checkpoint
 ```
 It prints the accuracy on the whole held-out set and on its validation and test halves, averaged over five
 sampler seeds (the sampler is stochastic, and a fixed checkpoint moves by about one point with the seed). To
-evaluate all downloaded ELF-B checkpoints and print them as one table (about two GPU-hours; `SIZE=L` does the
-same for ELF-L):
+evaluate all downloaded checkpoints and print them as one table (about two GPU-hours):
 ```bash
 scripts/evaluate_all.sh
 ```
@@ -153,15 +151,14 @@ python cfrl/evaluate.py --task countdown --config configs/countdown.yml --run_di
 
 ## Training
 
-All runs start from the task-SFT base `checkpoints/<size>/base/<task>.pt` (ELF-B or ELF-L fine-tuned on the
-task's training split with the ELF recipe; see the ELF repository for the SFT code). The commands below train
-ELF-B; prefix them with `SIZE=L` for ELF-L.
+All runs start from the task-SFT base `checkpoints/B/base/<task>.pt` (ELF-B fine-tuned on the task's training
+split with the ELF recipe; see the ELF repository for the SFT code).
 
 CFRL-GRR (no critic):
 ```bash
 scripts/train_grr.sh countdown            # TASK [SEED]
 ```
-CFRL-SVG-2D or CFRL-SVG-1D, with the pre-trained critic `checkpoints/<size>/critic/<task>_<mode>.pt`:
+CFRL-SVG-2D or CFRL-SVG-1D, with the pre-trained critic `checkpoints/B/critic/<task>_<mode>.pt`:
 ```bash
 scripts/train_svg.sh countdown 2d         # TASK MODE [SEED]
 ```
@@ -170,7 +167,7 @@ To pre-train your own critic instead (collect rollouts of the base, then fit the
 scripts/pretrain_critic.sh countdown 2d   # writes outputs/critic/countdown_2d.pt
 ```
 
-Checkpoints are written to `outputs/<variant>/<task>/checkpoint_<iteration>` (`outputs/L/...` with `SIZE=L`) (set `OUT_DIR=...` to write
+Checkpoints are written to `outputs/<variant>/<task>/checkpoint_<iteration>` (set `OUT_DIR=...` to write
 elsewhere) and selected with the `--run_dir` command above. Per-task settings (samplers, windows, iterations,
 critic data) are in `scripts/task_settings.sh`; the recipes of the paper are the defaults of the scripts.
 
